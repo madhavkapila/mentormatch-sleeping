@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorMatch | Service Paused</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #020817; /* Slate 950 */
+            --card: rgba(30, 41, 59, 0.5);
+            --card-border: rgba(148, 163, 184, 0.15);
+            --primary: #06b6d4; /* Cyan 500 */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s ease-in-out infinite;
+        }
+        .orb-cyan {
+            background: rgba(6, 182, 212, 0.15);
+            width: 500px; height: 500px;
+            top: -200px; right: -100px;
+        }
+        .orb-blue {
+            background: rgba(59, 130, 246, 0.15);
+            width: 400px; height: 400px;
+            bottom: -100px; left: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* Layout Container */
+        .layout-wrapper {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            max-width: 1100px;
+            width: 95%;
+            margin: 2rem auto;
+            align-items: stretch;
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left Side: Info Card */
+        .info-side {
+            flex: 1;
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Right Side: LinkedIn Embed */
+        .embed-side {
+            flex: 1;
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            max-height: 80vh; /* Keeps it from getting too tall */
+            overflow-y: auto; /* Allows scrolling the LinkedIn post */
+        }
+
+        .embed-side::-webkit-scrollbar {
+            width: 8px;
+        }
+        .embed-side::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .author {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        iframe {
+            border-radius: 1rem;
+            background: white; /* LinkedIn renders better on white */
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .layout-wrapper {
+                flex-direction: column;
+            }
+            .info-side {
+                padding: 2rem;
+            }
+            .embed-side {
+                max-height: 600px;
+            }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+
+    <div class="layout-wrapper">
+        <!-- Text Content -->
+        <div class="info-side">
+            <div class="badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Service Paused
+            </div>
+            <h1>MentorMatch will be back!</h1>
+            <p>We've successfully matched hundreds of students with their ideal Capstone mentors. 🚀</p>
+            <p>To optimize AWS resources, MentorMatch is currently hibernating. The AI engines will be powered back on just in time for the mentor-finding season.</p>
+            <p>In the meantime, you can watch the platform in action in the live demo!</p>
+            
+            <div class="author">
+                <em>— Built by Madhav Kapila</em>
+            </div>
+        </div>
+
+        <!-- LinkedIn Embed -->
+        <div class="embed-side">
+            <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7430312317289938945" height="1361" width="100%" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        </div>
+    </div>
+</body>
+</html>
